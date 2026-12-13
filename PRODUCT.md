@@ -10,7 +10,7 @@ Kurgusal bir Batman petrol şirketinin tanıtım sitesi. Ekip: petrol-design. 4 
 - **Şirket bölümleri:** yolculuktan sonra "Karot" tasarımı: hikâye, vizyon, misyon, kurgusal tarih ve iş birliği formu. Form gösterim amaçlıdır, veri göndermez. Seçilmeyen iki tasarım `src/sirket/arsiv` içinde durur.
 - **Hız:** tümleşik ekran kartında yaklaşık 1 megapiksel hedeflenir (`Kalite`, `Efektler.jsx`).
 - **Mobil uyum** puanlanıyor: masaüstünde özne yanda, mobilde altta durur.
-- **Yayın:** AWS Amplify (`amplify.yml`); elle yükleme için `npm run paket`.
+- **Yayın:** https://raman-petrol.amplify.app (AWS Amplify, zip yükleme). Güncellemek için `npm run paket`, sonra çıkan zip konsola yüklenir.
 
 ## İçerik kuralları
 - Şirket kurgusaldır; sitede açıkça belirtilir. Tarihî olaylar şirkete mal edilmez.

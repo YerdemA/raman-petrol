@@ -2,7 +2,7 @@
 
 Batman'da, yerin 1.361 metre altından başlayıp tankerle yola çıkan petrolün 3D yolculuğu. Sayfayı kaydırdıkça kamera ilerler.
 
-**Uygulama:** yayın bağlantısı yakında eklenecek
+**Uygulama:** https://raman-petrol.amplify.app
 
 ![Açılış: gün batımında at kafası pompa](docs/acilis.webp)
 
@@ -38,7 +38,7 @@ Ekibimizden Salih Batmanlı ve çevresinde petrol şirketlerinde çalışan çok
 
 ## Teknolojiler
 
-React, Three.js (React Three Fiber), GSAP, Lenis, Tailwind CSS, Vite, Sculta
+React, Three.js (React Three Fiber), GSAP, Lenis, Tailwind CSS, Vite, Sculta, AWS Amplify
 
 ## Çalıştırma
 
