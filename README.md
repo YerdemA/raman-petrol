@@ -47,6 +47,14 @@ npm install
 npm run dev
 ```
 
+## Yayınlama (AWS Amplify)
+
+1. `npm run paket` siteyi derler ve `raman-petrol.zip` dosyasını oluşturur (Windows).
+2. Amplify konsolunda **Create app → Continue with .zip upload** ile zip yüklenir. Dosyalar hazır derlendiği için "Build" seçeneği kapalı kalır.
+3. **Create and deploy** ile site, HTTPS ve CloudFront CDN üzerinden yayına girer.
+
+Güncellemek için yeni zip, **Deployments → Create deployment** ekranında "built assets" ve "production" seçilerek yüklenir.
+
 ## Geliştiriciler
 
 - Yusuf Erdem Aykaç
