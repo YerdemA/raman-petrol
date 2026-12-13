@@ -2,6 +2,8 @@
 
 Batman'da, yerin 1.361 metre altından başlayıp tankerle yola çıkan petrolün 3D yolculuğu. Sayfayı kaydırdıkça kamera ilerler.
 
+🏆 **AWS Student Builder Group front-end hackathon'unda 31 ekip arasında 1. oldu.**
+
 **Uygulama:** https://raman-petrol.amplify.app
 
 ![Açılış: gün batımında at kafası pompa](docs/acilis.webp)
@@ -10,7 +12,7 @@ Batman'da, yerin 1.361 metre altından başlayıp tankerle yola çıkan petrolü
 
 Raman Petrol, kurgusal bir Batman petrol şirketinin tanıtım sitesi. Ziyaretçi kuyu başından yer altına iner, petrole ulaşır; petrolü rafineride, varil hattında ve tankerde izler. Yolculuğun sonunda kaya katmanları arasında şirketin hikâyesi, tarihi ve iş birliği formu gelir.
 
-Bir front-end hackathon'unda **petrol-design** ekibi tarafından geliştirildi.
+AWS Student Builder Group'un düzenlediği 4 saatlik front-end hackathon'unda **petrol-design** ekibi tarafından geliştirildi.
 
 ## İlham kaynağı
 
