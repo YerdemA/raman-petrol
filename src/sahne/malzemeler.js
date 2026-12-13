@@ -95,6 +95,17 @@ export function useMalzemeler() {
   }), [boya, pas])
 }
 
+// Sıkıştırılmış modelin 16 bitlik verisini işlenebilir ondalık sayılara açar
+function ac(geo) {
+  const g = new THREE.BufferGeometry()
+  for (const ad of ['position', 'normal']) {
+    const a = geo.attributes[ad], d = new Float32Array(a.count * 3)
+    for (let i = 0; i < a.count; i++) { d[i * 3] = a.getX(i); d[i * 3 + 1] = a.getY(i); d[i * 3 + 2] = a.getZ(i) }
+    g.setAttribute(ad, new THREE.BufferAttribute(d, 3))
+  }
+  return g.setIndex(geo.index)
+}
+
 // Modelin yüzlerce parçasını hareket grubu ve malzemeye göre birleştirir; çizim çağrısı onlarca kat azalır
 export function birlestir(scene, metre) {
   const kova = {}
@@ -103,7 +114,7 @@ export function birlestir(scene, metre) {
     if (!o.isMesh) return
     const ad = [o.name, o.parent?.name].find((n) => n?.includes('__'))
     const [g, m, no] = ad.split('__')
-    const geo = kutuUV(o.geometry.clone().applyMatrix4(o.matrixWorld), m === 'pas' ? metre / 2 : metre, parseInt(no) || 0)
+    const geo = kutuUV(ac(o.geometry).applyMatrix4(o.matrixWorld), m === 'pas' ? metre / 2 : metre, parseInt(no) || 0)
     ;((kova[g] ??= {})[m] ??= []).push(geo)
   })
   return Object.fromEntries(Object.entries(kova).map(([g, ms]) => [g, Object.entries(ms).map(([m, l]) => [m, mergeGeometries(l)])]))

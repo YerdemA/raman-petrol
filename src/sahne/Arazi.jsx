@@ -111,7 +111,7 @@ const KAYBOL = `#ifdef USE_INSTANCING
   if (uKesik > 0.001) transformed *= 1.0 - smoothstep(-1.2, -0.3, acik(instanceMatrix[3].xz));
   #endif`
 
-function Serpme({ geo, mat, yerler, golge = true }) {
+function Serpme({ geo, mat, yerler, golge = true, kirp = false }) {
   const ref = useRef()
   useLayoutEffect(() => {
     const o = new THREE.Object3D(), c = new THREE.Color()
@@ -122,9 +122,10 @@ function Serpme({ geo, mat, yerler, golge = true }) {
     })
     ref.current.instanceMatrix.needsUpdate = true
     ref.current.instanceColor.needsUpdate = true
-  }, [yerler])
+    if (kirp) ref.current.computeBoundingSphere()
+  }, [yerler, kirp])
   // Geometri ve malzeme args'ta olursa doku yenilenince ağ baştan kurulur ve yerleşim kaybolur
-  return <instancedMesh key={yerler.length} ref={ref} args={[undefined, undefined, yerler.length]} geometry={geo} material={mat} castShadow={golge} receiveShadow frustumCulled={false} />
+  return <instancedMesh key={yerler.length} ref={ref} args={[undefined, undefined, yerler.length]} geometry={geo} material={mat} castShadow={golge} receiveShadow frustumCulled={kirp} />
 }
 
 // Makineye, boruya ve araç izine denk gelmeyen rastgele bir nokta
@@ -153,7 +154,7 @@ export function Taslar({ adet, uzakta }) {
   const d = useDoku('zemin')
   const geo = useMemo(() => [11, 37, 83].map((tohum) => {
     const r = rastgele(tohum)
-    const g = new THREE.IcosahedronGeometry(1, 3)
+    const g = new THREE.IcosahedronGeometry(1, uzakta ? 2 : 3)
     const yuz = Array.from({ length: 11 }, () => [new THREE.Vector3(r() - 0.5, r() - 0.5, r() - 0.5).normalize(), 0.55 + r() * 0.35])
     const p = g.attributes.position, v = new THREE.Vector3()
     for (let i = 0; i < p.count; i++) {
@@ -164,7 +165,7 @@ export function Taslar({ adet, uzakta }) {
     }
     g.computeVertexNormals()
     return kutuUV(g, 1.4, tohum)
-  }), [])
+  }), [uzakta])
   const mat = useMemo(() => {
     const m = new THREE.MeshStandardMaterial({ map: d.renk, normalMap: d.normal, roughness: 0.95 })
     m.onBeforeCompile = (s) => {
@@ -185,6 +186,17 @@ export function Taslar({ adet, uzakta }) {
     })
   }), [adet, uzakta])
   return gruplar.map((y, i) => <Serpme key={i} geo={geo[i]} mat={mat} yerler={y} />)
+}
+
+// Otları karelere böler; kameranın arkasında kalan kareler hiç çizilmez
+const KARE = 22
+function Kareler({ yerler, ...ozellik }) {
+  const gruplar = useMemo(() => {
+    const k = {}
+    yerler.forEach((y) => (k[`${Math.floor(y.p[0] / KARE)},${Math.floor(y.p[2] / KARE)}`] ??= []).push(y))
+    return Object.entries(k)
+  }, [yerler])
+  return gruplar.map(([ad, l]) => <Serpme key={ad} yerler={l} kirp {...ozellik} />)
 }
 
 export function Otlar({ adet, dur, uzakta }) {
@@ -239,5 +251,5 @@ export function Otlar({ adet, dur, uzakta }) {
     }
     return y
   }, [adet, uzakta])
-  return <Serpme geo={geo} mat={mat} yerler={yerler} golge={false} />
+  return <Kareler geo={geo} mat={mat} yerler={yerler} golge={false} />
 }

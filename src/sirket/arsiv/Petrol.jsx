@@ -3,7 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { IconArrowRight } from '@tabler/icons-react'
-import { Altlik, Hata, KONULAR, METIN, Sonuc, TARIH, useBasvuru } from './ortak.jsx'
+import { Altlik, Hata, KONULAR, METIN, Sonuc, TARIH, useBasvuru } from '../ortak.jsx'
 import './petrol.css'
 
 // Yön 2: yolculuğun son karesi alttan yükselen petrole gömülür; bütün bölümler bu canlı yüzeyin üstünde akar.

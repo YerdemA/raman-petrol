@@ -89,10 +89,6 @@ main { overflow-x: clip; }
 .sonuc h3 { font-size: clamp(2.6rem, 5vw, 4.6rem); overflow-wrap: anywhere; }
 .sonuc p { max-width: 36rem; font-size: 1.15rem; }
 /* Yalnızca seçim aşamasında görünür */
-.secici { position: fixed; z-index: 6; left: 50%; bottom: 1rem; transform: translateX(-50%); display: flex; gap: 0.25rem; padding: 0.3rem; border-radius: 6px; background: var(--color-krem); color: var(--color-ink); font-weight: 600; white-space: nowrap; }
-.secici button { padding: 0.55rem 0.85rem; border-radius: 4px; cursor: pointer; }
-.secici button:hover { background: var(--color-kum); }
-.secici [aria-pressed='true'] { background: var(--color-petrol); color: var(--color-krem); }
 
 .alt { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.5rem 3rem; padding: 3rem clamp(1.25rem, 4vw, 4rem) 5rem; background: var(--color-toprak); color: var(--color-krem); }
 .alt a { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }

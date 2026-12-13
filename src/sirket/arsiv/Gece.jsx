@@ -3,7 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { IconArrowRight } from '@tabler/icons-react'
-import { Altlik, Hata, KONULAR, METIN, Sonuc, TARIH, sirt, useBasvuru } from './ortak.jsx'
+import { Altlik, Hata, KONULAR, METIN, Sonuc, TARIH, sirt, useBasvuru } from '../ortak.jsx'
 import './gece.css'
 
 // Yön 3: yolculuk gün batımında bitti; sayfa kaydırdıkça gece olur, yıllar yıldız olup at kafasını çizer, formla gün doğar.

@@ -10,7 +10,9 @@ import { BOLUM, dongu, duraklar, katman, metre, yol } from './sahne/kamera.js'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 const sayi = new Intl.NumberFormat('tr-TR', { useGrouping: 'always' })
-const Sahne = lazy(() => import('./sahne/Sahne.jsx'))
+// Sahnenin kodu, sayfa çizilmeden indirilmeye başlar
+const sahne = import('./sahne/Sahne.jsx')
+const Sahne = lazy(() => sahne)
 
 function Durak({ ust, baslik, gunduz, children }) {
   return (

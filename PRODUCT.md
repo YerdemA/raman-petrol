@@ -7,10 +7,10 @@ Kurgusal bir Batman petrol şirketinin tanıtım sitesi. Ekip: petrol-design. 4 
 - **Görsel dünya:** "Gün batımı" yönü. Gerçek arazi, ters ışık, dev ve dar başlık (Big Shoulders + Instrument Sans).
 - **Marka rengi:** petrol yeşili, vurgu kehribar. Metin koyu kahve ve krem.
 - **Akış:** at kafası, iniş, rezervuar, yükseliş, rafineri, varilleme, dağıtım. Tek sahne, tek kamera, kesme yok.
-- **Şirket bölümleri:** yolculuktan sonra hikâye, vizyon, misyon, işler ve iş birliği formu. Form gösterim amaçlıdır, veri göndermez.
+- **Şirket bölümleri:** yolculuktan sonra "Karot" tasarımı: hikâye, vizyon, misyon, kurgusal tarih ve iş birliği formu. Form gösterim amaçlıdır, veri göndermez. Seçilmeyen iki tasarım `src/sirket/arsiv` içinde durur.
 - **Hız:** tümleşik ekran kartında yaklaşık 1 megapiksel hedeflenir (`Kalite`, `Efektler.jsx`).
 - **Mobil uyum** puanlanıyor: masaüstünde özne yanda, mobilde altta durur.
-- **Yayın:** AWS Amplify, `dist` klasörünün zip'i.
+- **Yayın:** AWS Amplify (`amplify.yml`); elle yükleme için `npm run paket`.
 
 ## İçerik kuralları
 - Şirket kurgusaldır; sitede açıkça belirtilir. Tarihî olaylar şirkete mal edilmez.

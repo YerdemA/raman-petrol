@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "paket": "vite build && %SystemRoot%\\System32\\tar.exe -a -c -f raman-petrol.zip -C dist index.html favicon.svg assets models textures sahne",
-    "model": "node models/at-kafasi.mjs && node models/rafineri.mjs && node models/dolum.mjs"
+    "model": "node models/at-kafasi.mjs && node models/rafineri.mjs && node models/dolum.mjs && node models/sikistir.mjs"
   },
   "dependencies": {
     "@fontsource-variable/big-shoulders": "^5.3.1",
@@ -24,9 +24,13 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
     "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "^6.3.1",
     "leva": "^0.10.1",
+    "meshoptimizer": "^1.3.0",
     "sculta-3d": "^0.4.6",
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.2"
