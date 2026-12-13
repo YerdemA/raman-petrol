@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "paket": "vite build && %SystemRoot%\\System32\\tar.exe -a -c -f raman-petrol.zip -C dist index.html favicon.svg assets models textures sahne",
+    "paket": "vite build && %SystemRoot%\\System32\\tar.exe -a -c -f raman-petrol.zip -C dist index.html favicon.svg apple-touch-icon.png assets models textures sahne",
     "model": "node models/at-kafasi.mjs && node models/rafineri.mjs && node models/dolum.mjs && node models/sikistir.mjs"
   },
   "dependencies": {
